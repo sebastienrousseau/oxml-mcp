@@ -25,7 +25,12 @@ fetches XML documents, schemas or external entities over the network.
 
 Stdio lines are capped at 16 MiB before the SDK can grow its line buffer
 beyond that limit. Streamable HTTP uses the SDK's streaming 4 MiB request
-body limit; legacy SSE uses Axum's default 2 MiB body extractor limit.
+body limit. Legacy SSE caps a posted message at 2 MiB (`413` above it),
+finds the session before it parses anything (an unknown session is `404`
+with nothing deserialized), and accepts only a JSON object. The HTTP+SSE
+transport (`2024-11-05`) is deprecated by the MCP specification
+(SEP-2596); it is kept for clients that still need it, and new
+deployments should use streamable HTTP.
 Stdio inherits the launching process's trust boundary. HTTP and SSE have
 no application authentication and bind to loopback by default. A deployment
 exposing them beyond loopback must supply authentication, TLS, request-size,

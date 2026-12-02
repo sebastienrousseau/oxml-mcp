@@ -96,8 +96,11 @@ exist.
 
 ## Bytes that are not JSON
 
-Over HTTP the request is refused with `415`, which is how the SDK
-reads a body that claims to be JSON and is not. Over stdio the SDK skips
+Over streamable HTTP the request is refused with a JSON-RPC parse
+error, `-32700`, on HTTP `400`; before `rmcp` 3.12 the SDK answered a
+bare `415`. The legacy SSE message endpoint answers `400`, after it has
+found the session (an unknown session is `404` with nothing parsed),
+and refuses a body over 2 MiB with `413`. Over stdio the SDK skips
 the line and reads the next one, without a reply. Either way the
 session continues: a server that exited on malformed input would be
 trivially killable by anything able to write to it.
