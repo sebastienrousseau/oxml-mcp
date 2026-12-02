@@ -513,9 +513,10 @@ fn streamable_http_refuses_what_the_stateless_revision_forbids() {
     );
     assert_eq!(r.status, 405);
 
-    // A body that is not JSON is refused at the HTTP layer. The SDK
-    // says 415, an unsupported media type, which is how it reads a
-    // body that claims to be JSON and is not.
+    // A body that is not JSON is refused before any handler runs, as a
+    // JSON-RPC parse error (-32700) on HTTP 400. rmcp before 3.12
+    // answered 415 with no JSON-RPC body, which a client could not
+    // tell apart from a wrong Content-Type.
     let r = Http::send(
         &server.addr,
         "POST",
@@ -523,7 +524,8 @@ fn streamable_http_refuses_what_the_stateless_revision_forbids() {
         &[ACCEPT_BOTH, JSON, version],
         "{not json",
     );
-    assert_eq!(r.status, 415);
+    assert_eq!(r.status, 400);
+    assert!(r.body().contains("-32700"));
 }
 
 #[test]
