@@ -28,7 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   <https://oxmllib.com/mcp/>.
 - The publish dry-run fixture, the bug report template's version
   placeholder, `server.json`, `glama.json` and the README install lines
-  move to 0.0.18. The `oxml` and `xmlschema` pins stay at `=0.0.17`.
+  move to 0.0.18.
+- **Built on the family's 0.0.18.** The `oxml` and `xmlschema` pins
+  move from `=0.0.17` to `=0.0.18`, published on crates.io, so every
+  member of the suite ships the same version.
 
 ### Fixed
 
