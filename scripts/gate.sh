@@ -90,6 +90,10 @@ step "package claims" python3 scripts/check-package.py
 
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
+# The same ratchet as CI's `complexity` job: no new function over the
+# ceilings, no baselined one worse.
+step "complexity ratchet" python3 scripts/check-complexity.py
+
 echo
 if [ "${#FAILED[@]}" -eq 0 ]; then
   echo "all green"

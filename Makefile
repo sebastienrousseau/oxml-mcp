@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean
+.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity
 
 all: check
 
@@ -27,6 +27,9 @@ doc:
 
 gate:
 	bash scripts/gate.sh
+
+complexity: ## Per-function complexity against complexity-baseline.tsv
+	python3 scripts/check-complexity.py
 
 demo: ## Generate terminal demo GIF using VHS
 	vhs .github/demo.tape
