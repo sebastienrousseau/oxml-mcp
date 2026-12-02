@@ -569,9 +569,9 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 
 [[package]]
 name = "oxml"
-version = "0.0.17"
+version = "0.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "111eacc0f79c711319153b3e047537f8a1372e0260b2a98b02cac0a62cd489a2"
+checksum = "a6202426e657b6a2d555e58dedcf0d0f116edd6c8046fafaa168ffc1cffb8288"
 
 [[package]]
 name = "oxml-mcp"
@@ -1194,9 +1194,9 @@ dependencies = [
 
 [[package]]
 name = "xmlschema"
-version = "0.0.17"
+version = "0.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59ebb7bb7adf5a01122e8a336b256a4962e3f9d249d3c3ab93e218f6ec22f200"
+checksum = "b7dbb1002711203591011e3125ea12cc54bef86bbde8a1a19f98d81e165d97a8"
 dependencies = [
  "oxml",
 ]
