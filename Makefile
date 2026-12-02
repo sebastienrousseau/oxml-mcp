@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean
+.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity mcp-conformance
 
 all: check
 
@@ -27,6 +27,13 @@ doc:
 
 gate:
 	bash scripts/gate.sh
+
+complexity: ## Per-function complexity against complexity-baseline.tsv
+	python3 scripts/check-complexity.py
+
+mcp-conformance: ## passmcp over stdio and streamable HTTP, MCP 2026-07-28
+	$(CARGO) build --release --locked
+	OXML_MCP="$(CURDIR)/target/release/oxml-mcp" bash scripts/mcp-conformance.sh
 
 demo: ## Generate terminal demo GIF using VHS
 	vhs .github/demo.tape

@@ -7,3 +7,4 @@ decision, consequences. Change a decision by adding a new record that
 supersedes the old one.
 
 - [0001. Serve stdio, streamable HTTP and SSE from one command line](0001-three-transports-one-command-line.md)
+- [0002. Gate every change on passmcp at MCP 2026-07-28](0002-passmcp-conformance-gate.md)

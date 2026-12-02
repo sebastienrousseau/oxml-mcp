@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "name": "oxml-mcp streamable HTTP conformance",
+  "description": "What oxml-mcp must hold on every change: MCP 2026-07-28 served over streamable HTTP with no failure, no warning and full protocol and catalog scores. Checked by scripts/mcp-conformance.sh in CI and by make mcp-conformance.",
+  "target": { "transport": "http" },
+  "must_pass": [
+    "handshake.protocol_era",
+    "protocol.version_header",
+    "protocol.routing_headers",
+    "protocol.get_stream",
+    "protocol.origin",
+    "protocol.unknown_method",
+    "resilience.stateless",
+    "catalog.cache_hints"
+  ],
+  "max_fail": 0,
+  "max_warn": 0,
+  "min_score": 95,
+  "min_category_score": { "protocol": 100, "catalog": 100 },
+  "forbid_severity": "minor"
+}

@@ -40,9 +40,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
-      - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
-      - name: Check fuzz dependency policy
-        uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2
+      # `rust-version` installs the toolchain rust-toolchain.toml pins
+      # inside the action's container. Without it every rustup call
+      # there printed "override toolchain '1.98.0-...-musl' is not
+      # installed" and cargo-deny read the dependency graph with
+      # whatever toolchain the image happened to ship.
+      - uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2
         with:
+          rust-version: "1.98.0"
+      - name: Check fuzz dependency policy
+        uses: EmbarkStudios/cargo-deny-action@81891abc19297b21343b15ef67dc61e4aea74fda # v2
+        with:
+          rust-version: "1.98.0"
           manifest-path: fuzz/Cargo.toml
           arguments: --all-features --locked

@@ -1,0 +1,22 @@
+name: Feature request
+description: Something the server should do and does not.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you are trying to do
+      description: The task a model or client has, not the tool you imagine for it.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: What you do today instead
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [a tool, the protocol, a transport, packaging, not sure]
+    validations:
+      required: true
