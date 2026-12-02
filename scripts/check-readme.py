@@ -37,15 +37,14 @@ HEADINGS = [
     "License",
 ]
 # The template's badge row carries the public OpenSSF Scorecard badge.
-# This repository does not publish its Scorecard results to that
-# service (see scripts/test-scorecard-policy.py), so that badge would
-# show no score; the row carries the Scorecard workflow's status
-# instead, and that is what is required here.
+# From 0.0.18 the Scorecard workflow publishes its results, so the badge
+# shows a real score; scripts/test-scorecard-policy.py holds the
+# workflow to the rules that publishing depends on.
 STRUCTURE = [
     "<!-- SPDX-License-Identifier:",
     '<p align="center">',
     '<h1 align="center">',
-    "scorecard.yml?style=for-the-badge",
+    "img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-mcp?style=for-the-badge",
 ]
 # Braces inside code (JSON, a ${{ expression }}) are content, not a
 # template variable, so code is stripped before looking for one.

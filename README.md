@@ -12,7 +12,7 @@
   <a href="https://github.com/sebastienrousseau/oxml-mcp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-mcp/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://crates.io/crates/oxml-mcp"><img src="https://img.shields.io/crates/v/oxml-mcp.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
   <a href="https://docs.rs/oxml-mcp"><img src="https://img.shields.io/badge/docs.rs-oxml--mcp-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-mcp/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-mcp/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-mcp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-mcp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14312"><img src="https://img.shields.io/cii/level/14312?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
@@ -581,10 +581,10 @@ already over one, and it may only shrink.
 
 ## Security
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+OpenSSF Scorecard runs on every push to `main` and weekly, and publishes
+its score to the public service: the badge links to the full report.
+The same results are kept as CI artifacts and as repository posture
+findings in GitHub code scanning.
 
 The tools never open a file or a socket. External entities are never
 dereferenced. Tool XML parsing uses `Limits::strict()`, and schemas
