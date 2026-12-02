@@ -1,0 +1,44 @@
+name: Bug report
+description: A tool answered wrongly, a request was refused that should not be, or the server crashed.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: oxml-mcp version
+      description: The output of `oxml-mcp --version`.
+      placeholder: "0.0.17"
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options: [stdio, streamable-http, sse]
+    validations:
+      required: true
+  - type: input
+    id: protocol
+    attributes:
+      label: MCP protocol revision the client used
+      placeholder: "2026-07-28"
+  - type: textarea
+    id: request
+    attributes:
+      label: Smallest request that shows it
+      description: The JSON-RPC message, with the XML inline. Shorten the document as far as it still fails.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Paste the reply, or the HTTP status, verbatim.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      placeholder: "Claude Desktop, Claude Code, an SDK client, passmcp"
