@@ -93,6 +93,10 @@ step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 # The same ratchet as CI's `complexity` job: no new function over the
 # ceilings, no baselined one worse.
 step "complexity ratchet" python3 scripts/check-complexity.py
+# passmcp over stdio and streamable HTTP, judged by .passmcp/ and
+# required to have served MCP 2026-07-28, as CI's `mcp-conformance`.
+step "MCP conformance" env OXML_MCP="$PWD/target/release/oxml-mcp" \
+  REPORT_DIR="$PWD/target/passmcp" scripts/mcp-conformance.sh
 
 echo
 if [ "${#FAILED[@]}" -eq 0 ]; then

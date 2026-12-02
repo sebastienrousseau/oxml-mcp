@@ -305,6 +305,52 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
       - run: scripts/check-mcp-manifests.sh
 
+  mcp-conformance:
+    name: MCP 2026-07-28 conformance (passmcp)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      # passmcp is pinned by release and by the SHA-256 of the archive
+      # this job runs, so a re-uploaded asset fails here instead of
+      # running. Move both together, on purpose: a new passmcp can add
+      # a check, and a gate that moves by itself turns a new check into
+      # a red build nobody caused. See doc/adr/0002.
+      PASSMCP_VERSION: v0.0.10
+      PASSMCP_SHA256: fd9d112681dbf26b2a3a77f7a8a10dc88924363a9c0a168547176da43d1977cf
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.2
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # master
+        with:
+          toolchain: 1.98.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo build --release --locked
+      - name: Install passmcp
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/passmcp"
+          mkdir -p "$dir"
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$dir/passmcp.tar.gz" \
+            "https://github.com/sebastienrousseau/passmcp/releases/download/${PASSMCP_VERSION}/passmcp_Linux_x86_64.tar.gz"
+          echo "${PASSMCP_SHA256}  $dir/passmcp.tar.gz" | sha256sum -c -
+          tar -xzf "$dir/passmcp.tar.gz" -C "$dir" passmcp
+          echo "$dir" >> "$GITHUB_PATH"
+      # stdio and streamable HTTP, each judged by its policy in
+      # .passmcp/, and each required to have served 2026-07-28.
+      - name: Check both transports
+        env:
+          OXML_MCP: ${{ github.workspace }}/target/release/oxml-mcp
+          REPORT_DIR: ${{ runner.temp }}/passmcp-report
+        run: scripts/mcp-conformance.sh
+      - name: Keep the evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: passmcp-report
+          path: ${{ runner.temp }}/passmcp-report
+          if-no-files-found: ignore
+
   complexity:
     name: Complexity ratchet
     runs-on: ubuntu-latest

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "name": "oxml-mcp stdio conformance",
+  "description": "What oxml-mcp must hold on every change when run as a local process: MCP 2026-07-28 over stdio with no failure, no warning and full protocol and catalog scores. The HTTP-only checks (headers, Origin, the GET stream) are in policy.json.",
+  "target": { "transport": "stdio" },
+  "must_pass": [
+    "handshake.protocol_era",
+    "protocol.unknown_method",
+    "catalog.cache_hints"
+  ],
+  "max_fail": 0,
+  "max_warn": 0,
+  "min_score": 95,
+  "min_category_score": { "protocol": 100, "catalog": 100 },
+  "forbid_severity": "minor"
+}
