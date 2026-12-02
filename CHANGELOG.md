@@ -60,7 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Ecosystem release cycle v0.0.17.** The oxml suite re-syncs at one
   version. Package, fuzz harness, and MCP registry descriptors
   (`server.json`, `glama.json`) align at `0.0.17`; the `oxml` and
-  `xmlschema` pins move once those releases are published.
+  `xmlschema` pins move from `=0.0.13` and `=0.0.14` to the published
+  `=0.0.17`, with both lockfiles regenerated from the registry.
 
 ## [0.0.16] - 2026-11-06
 
