@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity mcp-conformance
+.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity mcp-conformance markdown
 
 all: check
 
@@ -30,6 +30,9 @@ gate:
 
 complexity: ## Per-function complexity against complexity-baseline.tsv
 	python3 scripts/check-complexity.py
+
+markdown: ## Markdown lint (markdownlint-cli2, as CI runs it)
+	npx --yes markdownlint-cli2@0.24.2
 
 mcp-conformance: ## passmcp over stdio and streamable HTTP, MCP 2026-07-28
 	$(CARGO) build --release --locked

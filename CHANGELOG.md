@@ -187,12 +187,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.0.9] - 2026-10-04
 
-### Changed
-
-- **Upgrade to `oxml` 0.0.9 and `xmlschema` 0.0.9.** Accelerated XML
-  parsing with chunked SWAR scanning and generational arena slot
-  recycling.
-
 ### Added
 
 - **Terminal demo animation.** `.github/demo.gif` generated via VHS (`.github/demo.tape`) with `make demo` target.
@@ -230,6 +224,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   version.
 
 ### Changed
+
+- **Upgrade to `oxml` 0.0.9 and `xmlschema` 0.0.9.** Accelerated XML
+  parsing with chunked SWAR scanning and generational arena slot
+  recycling.
 
 - **The protocol is the official SDK's.** `rmcp` 3.4 replaces the
   hand-written JSON-RPC loop. The four tools are unchanged in name,

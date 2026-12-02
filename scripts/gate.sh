@@ -88,6 +88,9 @@ step "published figures" python3 scripts/check-figures.py
 
 step "package claims" python3 scripts/check-package.py
 
+# The version the CI action bundles (see the `markdown` job in ci.yml).
+step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 # The same ratchet as CI's `complexity` job: no new function over the

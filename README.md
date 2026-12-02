@@ -201,7 +201,7 @@ Evaluate an XPath 1.0 expression and return the matching values.
 {"name":"xml_query","arguments":{"xml":"<r><t>Dune</t><t>Germinal</t></r>","xpath":"//t"}}
 ```
 
-```
+```text
 Dune
 Germinal
 ```
@@ -220,7 +220,7 @@ element name with its count, and the namespaces it uses.
 {"name":"xml_inspect","arguments":{"xml":"<r><t>x</t></r>"}}
 ```
 
-```
+```text
 Root element: r
 Maximum depth: 3
 Elements:
@@ -241,7 +241,7 @@ is not.
 {"name":"xml_check","arguments":{"xml":"<a/>"}}
 ```
 
-```
+```text
 The document is well-formed (2 nodes).
 ```
 
@@ -384,7 +384,7 @@ every change is checked by [passmcp](https://github.com/sebastienrousseau/passmc
 at `2026-07-28` over stdio and streamable HTTP (see
 [MCP conformance](#mcp-conformance)).
 
-#### My document contains an emoji and the call failed.
+#### My document contains an emoji and the call failed
 
 That was a bug, fixed in 0.0.3. Python's `json.dumps` escapes non-ASCII
 by default, so an emoji arrives as a surrogate pair — `😀` —

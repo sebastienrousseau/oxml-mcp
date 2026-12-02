@@ -40,6 +40,7 @@ All unit tests and example assertions must pass with 0 failures.
 ## 3. Hygiene First
 
 Before any feature, fix, or release work, check repository health:
+
 1. Verify CI is green on `main`.
 2. Ensure linter and formatter pass without warnings or new suppressions.
 3. Preserve all documentation figures, architecture records, and test counts.
