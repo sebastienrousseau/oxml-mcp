@@ -24,6 +24,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   explicit `DefaultBodyLimit`, rechecked before parsing, and a body
   must be a JSON object.
 
+- **Yanked `pin-project-lite` replaced.** Both lockfiles resolved
+  0.2.17, yanked from crates.io and shipped through axum and tokio;
+  they now resolve 0.2.19.
+
 ### Added
 
 - **MCP `2026-07-28` conformance gate.** `scripts/mcp-conformance.sh`
