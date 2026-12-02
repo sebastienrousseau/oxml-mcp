@@ -7,7 +7,7 @@ body:
     attributes:
       label: oxml-mcp version
       description: The output of `oxml-mcp --version`.
-      placeholder: "0.0.17"
+      placeholder: "0.0.18"
     validations:
       required: true
   - type: dropdown

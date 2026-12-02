@@ -5,6 +5,40 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.18] - Unreleased
+
+### Added
+
+- **Markdown lint.** markdownlint-cli2 runs in CI (`markdown` job), in
+  `scripts/gate.sh` and as `make markdown`, with the rule exceptions
+  and their reasons in `.markdownlint-cli2.jsonc` (ADR 0003).
+- **Decision records** for the Markdown lint dependency (ADR 0003)
+  and Scorecard publication (ADR 0004).
+
+### Changed
+
+- **Release tags may be signed with the maintainer's Secretive key.**
+  `.github/allowed_signers` lists it beside the original ED25519 key,
+  and the trust test proves an ECDSA signer verifies.
+- **The OpenSSF Scorecard score is published.** The workflow uses
+  `ossf/scorecard-action` pinned by commit SHA in a job that passes the
+  publishing service's checks; the README shows the template's score
+  badge (ADR 0004).
+- **The README links the family manual** at
+  <https://oxmllib.com/mcp/>.
+- The publish dry-run fixture, the bug report template's version
+  placeholder, `server.json`, `glama.json` and the README install lines
+  move to 0.0.18. The `oxml` and `xmlschema` pins stay at `=0.0.17`.
+
+### Fixed
+
+- **A Finder `.DS_Store` could be published.** The `include` list in
+  `Cargo.toml` packaged one from any included directory; it is now
+  excluded, and `scripts/check-package.py` fails if one would ship.
+- Three unlabelled code fences and a heading ending in a full stop in
+  the README, a list without a blank line before it in `AGENTS.md`, and
+  two `### Changed` sections under 0.0.9 in this file.
+
 ## [0.0.17] - 2026-12-02
 
 ### Security

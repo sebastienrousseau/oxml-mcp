@@ -62,7 +62,7 @@
 ### As a Rust binary
 
 ```bash
-cargo install oxml-mcp --version 0.0.17 --locked
+cargo install oxml-mcp --version 0.0.18 --locked
 ```
 
 ### As a container image
@@ -72,7 +72,7 @@ Without a Rust toolchain, the same binary ships as an image on GHCR
 points at it):
 
 ```bash
-docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.17
+docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.18
 ```
 
 ---
