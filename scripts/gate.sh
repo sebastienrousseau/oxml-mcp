@@ -88,11 +88,16 @@ step "published figures" python3 scripts/check-figures.py
 
 step "package claims" python3 scripts/check-package.py
 
+# The version the CI action bundles (see the `markdown` job in ci.yml).
+step "Markdown lint" npx --yes markdownlint-cli2@0.24.2
+
 step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 
 # The same ratchet as CI's `complexity` job: no new function over the
 # ceilings, no baselined one worse.
 step "complexity ratchet" python3 scripts/check-complexity.py
+# The README template check, as CI's `readme` job.
+step "README template" python3 scripts/check-readme.py
 # passmcp over stdio and streamable HTTP, judged by .passmcp/ and
 # required to have served MCP 2026-07-28, as CI's `mcp-conformance`.
 step "MCP conformance" env OXML_MCP="$PWD/target/release/oxml-mcp" \

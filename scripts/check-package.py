@@ -107,6 +107,14 @@ def main() -> int:
     files = packaged()
     print(f"the package would contain {len(files)} files")
 
+    # Finder metadata, never source. Cargo.toml's `include` negates it;
+    # this fails if that line goes and a .DS_Store sits in an included
+    # directory, which on a Mac is most of them.
+    finder = [f for f in files if pathlib.PurePosixPath(f).name == ".DS_Store"]
+    if finder:
+        print("Finder metadata would be published:\n  " + "\n  ".join(finder))
+        return 1
+
     # A document that exists but is not packaged is not the failure this
     # check is about -- but it means the check would not have protected
     # it, so say so.

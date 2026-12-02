@@ -12,7 +12,7 @@
   <a href="https://github.com/sebastienrousseau/oxml-mcp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-mcp/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://crates.io/crates/oxml-mcp"><img src="https://img.shields.io/crates/v/oxml-mcp.svg?style=for-the-badge&color=fc8d62&logo=rust" alt="Registry" height="28" /></a>
   <a href="https://docs.rs/oxml-mcp"><img src="https://img.shields.io/badge/docs.rs-oxml--mcp-66c2a5?style=for-the-badge&labelColor=555555&logo=docs.rs" alt="Docs" height="28" /></a>
-  <a href="https://github.com/sebastienrousseau/oxml-mcp/actions/workflows/scorecard.yml"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/oxml-mcp/scorecard.yml?style=for-the-badge&label=Scorecard%20scan&logo=openssf" alt="Scorecard scan workflow status" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/oxml-mcp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/oxml-mcp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/rust-1.89.0%2B-93450a.svg?style=for-the-badge&logo=rust" alt="Rust 1.89.0 or later" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/14312"><img src="https://img.shields.io/cii/level/14312?style=for-the-badge&label=OpenSSF%20Best%20Practices&logo=openssf" alt="OpenSSF Best Practices" height="28" /></a>
@@ -62,7 +62,7 @@
 ### As a Rust binary
 
 ```bash
-cargo install oxml-mcp --version 0.0.17 --locked
+cargo install oxml-mcp --version 0.0.18 --locked
 ```
 
 ### As a container image
@@ -72,7 +72,7 @@ Without a Rust toolchain, the same binary ships as an image on GHCR
 points at it):
 
 ```bash
-docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.17
+docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.18
 ```
 
 ---
@@ -201,7 +201,7 @@ Evaluate an XPath 1.0 expression and return the matching values.
 {"name":"xml_query","arguments":{"xml":"<r><t>Dune</t><t>Germinal</t></r>","xpath":"//t"}}
 ```
 
-```
+```text
 Dune
 Germinal
 ```
@@ -220,7 +220,7 @@ element name with its count, and the namespaces it uses.
 {"name":"xml_inspect","arguments":{"xml":"<r><t>x</t></r>"}}
 ```
 
-```
+```text
 Root element: r
 Maximum depth: 3
 Elements:
@@ -241,7 +241,7 @@ is not.
 {"name":"xml_check","arguments":{"xml":"<a/>"}}
 ```
 
-```
+```text
 The document is well-formed (2 nodes).
 ```
 
@@ -384,7 +384,7 @@ every change is checked by [passmcp](https://github.com/sebastienrousseau/passmc
 at `2026-07-28` over stdio and streamable HTTP (see
 [MCP conformance](#mcp-conformance)).
 
-#### My document contains an emoji and the call failed.
+#### My document contains an emoji and the call failed
 
 That was a bug, fixed in 0.0.3. Python's `json.dumps` escapes non-ASCII
 by default, so an emoji arrives as a surrogate pair — `😀` —
@@ -581,10 +581,10 @@ already over one, and it may only shrink.
 
 ## Security
 
-Scorecard scans use a digest-pinned upstream image. Results are retained
-as CI artifacts and repository posture findings in GitHub code scanning,
-not published to Scorecard's public service. The badge shows workflow
-status, not a security score; a successful scan can still report findings.
+OpenSSF Scorecard runs on every push to `main` and weekly, and publishes
+its score to the public service: the badge links to the full report.
+The same results are kept as CI artifacts and as repository posture
+findings in GitHub code scanning.
 
 The tools never open a file or a socket. External entities are never
 dereferenced. Tool XML parsing uses `Limits::strict()`, and schemas
@@ -609,6 +609,8 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 ## Documentation
 
 - [API documentation](https://docs.rs/oxml-mcp)
+- [User guide](https://oxmllib.com/mcp/): the MCP server chapter of
+  the oxml family manual at oxmllib.com
 - [BENCHMARKS.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/BENCHMARKS.md)
 - [PROTOCOL.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/PROTOCOL.md)
 - [Architecture decision records](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/adr/index.md)
