@@ -5,6 +5,63 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.17] - 2026-12-02
+
+### Security
+
+- **Raise the `rmcp` floor to 3.12.0 and drop `chrono`.** `rmcp`
+  before the patched release buffered Streamable HTTP response bodies
+  without bound (RUSTSEC-2026-0462). Its default `chrono` feature
+  pulled an unmaintained crate (RUSTSEC-2026-0543) for annotation
+  timestamps this server never sets, so default features are now off
+  in `[dependencies]` and `[dev-dependencies]`, and `chrono` is gone
+  from both lockfiles. `cargo audit` and `cargo deny` are clean again.
+- **Find the SSE session before parsing the body.** `POST /messages/`
+  deserialized the body before looking up `sessionId`, so a caller
+  with no session could still make the server parse input (CodeQL
+  `rust/unsafe-deserialization`). The session is now found first; an
+  unknown one is `404` with nothing parsed. The 2 MiB cap is an
+  explicit `DefaultBodyLimit`, rechecked before parsing, and a body
+  must be a JSON object.
+
+### Added
+
+- **MCP `2026-07-28` conformance gate.** `scripts/mcp-conformance.sh`
+  runs passmcp `v0.0.10` over stdio and streamable HTTP, judges each
+  run by `.passmcp/policy-stdio.json` and `.passmcp/policy.json`, and
+  requires `server.protocol_version` to be `2026-07-28`. It runs in
+  CI (`mcp-conformance`, passmcp pinned by SHA-256), in
+  `scripts/gate.sh` and as `make mcp-conformance`. ADR 0002 records
+  the decision and the dependency approval.
+- **Complexity ratchet.** `scripts/check-complexity.py` (the same
+  script as `oxml`, using `rust-code-analysis-cli` 0.0.25) holds every
+  function to cyclomatic 10, cognitive 15, Halstead difficulty 30 and
+  60 lines; `complexity-baseline.tsv` records the one existing
+  offender and may only shrink. CI job `complexity`, `make complexity`.
+- **README template check.** `scripts/check-readme.py` and CI job
+  `readme` hold `README.md` to the portfolio template's headings.
+- Issue and pull request templates.
+
+### Changed
+
+- **Malformed JSON over streamable HTTP is `400` with `-32700`.**
+  `rmcp` 3.12 answers a JSON-RPC parse error instead of a bare `415`.
+- **README follows the portfolio template.** Same content, regrouped
+  under the template's headings, with Requirements, MCP conformance
+  and Stability guarantees sections added.
+- **The HTTP+SSE transport is documented as deprecated**, per the MCP
+  specification (SEP-2596). It is kept for hosts that need it.
+- **cargo-deny runs on the pinned toolchain.** `rust-version: 1.98.0`
+  on both `cargo-deny-action` steps ends the "override toolchain ...
+  is not installed" errors inside the action's container.
+- **Dependencies.** `uuid` 1.29.3, `docker/login-action` 4.8.0,
+  `EmbarkStudios/cargo-deny-action` 2.1.4, `taiki-e/install-action`
+  2.90.10, and the CodeQL actions group.
+- **Ecosystem release cycle v0.0.17.** The oxml suite re-syncs at one
+  version. Package, fuzz harness, and MCP registry descriptors
+  (`server.json`, `glama.json`) align at `0.0.17`; the `oxml` and
+  `xmlschema` pins move once those releases are published.
+
 ## [0.0.16] - 2026-11-06
 
 ### Security

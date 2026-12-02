@@ -80,7 +80,7 @@ in a document it can see will approximate. `xml_query` with
 ## Install
 
 ```bash
-cargo install oxml-mcp --version 0.0.16 --locked
+cargo install oxml-mcp --version 0.0.17 --locked
 ```
 
 Without a Rust toolchain, the same binary ships as an image on GHCR
@@ -88,7 +88,7 @@ Without a Rust toolchain, the same binary ships as an image on GHCR
 points at it):
 
 ```bash
-docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.16
+docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.17
 ```
 
 ## Transports
