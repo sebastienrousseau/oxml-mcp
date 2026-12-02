@@ -34,6 +34,10 @@ include = [
     "/examples/**",
     "/src/**",
     "/tests/**",
+    # Finder writes .DS_Store into any directory it opens, and the
+    # entries above would package one; nothing that metadata holds
+    # belongs on crates.io.
+    "!.DS_Store",
 ]
 
 [lib]
