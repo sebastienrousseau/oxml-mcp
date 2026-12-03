@@ -1,6 +1,6 @@
 [package]
 name = "oxml-mcp"
-version = "0.0.18"
+version = "0.0.19"
 edition = "2024"
 rust-version = "1.89.0"
 license = "Apache-2.0 OR MIT"
@@ -10,7 +10,7 @@ documentation = "https://docs.rs/oxml-mcp"
 readme = "README.md"
 keywords = ["xml", "xpath", "mcp", "llm", "xsd"]
 categories = ["command-line-utilities", "parser-implementations"]
-authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
+authors = ["Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"]
 
 # What reaches crates.io.
 #
