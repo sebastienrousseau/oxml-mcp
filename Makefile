@@ -3,7 +3,7 @@
 
 CARGO ?= cargo
 
-.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity mcp-conformance markdown
+.PHONY: all check typecheck clippy test fmt doc docs docs-serve gate demo clean complexity mcp-conformance markdown fuzz-replay
 
 all: check
 
@@ -43,3 +43,6 @@ demo: ## Generate terminal demo GIF using VHS
 
 clean:
 	$(CARGO) clean
+
+fuzz-replay: ## Replay the tracked fuzz seeds, no fuzzer needed
+	bash scripts/fuzz-replay.sh
