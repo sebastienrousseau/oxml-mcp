@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.20] - Unreleased
 
 ### Added
 
@@ -16,6 +16,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of `scripts/gate.sh`, runs every tracked seed through its target on
   the stable toolchain, without cargo-fuzz, so an input that once
   found a bug stays checked.
+
+### Changed
+
+- Depends on the published oxml and xmlschema 0.0.20 (`=0.0.20`),
+  the family's release this crate ships with.
+- The ClusterFuzzLite base image moves to its current digest.
+
+### Fixed
+
+- `glama.json` names all five tools; its description listed four and
+  left out `xml_format`.
 
 ## [0.0.19] - 2026-12-03
 
