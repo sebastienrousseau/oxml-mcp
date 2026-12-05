@@ -7,11 +7,11 @@
     "url": "https://github.com/sebastienrousseau/oxml-mcp",
     "source": "github"
   },
-  "version": "0.0.19",
+  "version": "0.0.20",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/sebastienrousseau/oxml-mcp:0.0.19",
+      "identifier": "ghcr.io/sebastienrousseau/oxml-mcp:0.0.20",
       "transport": {
         "type": "stdio"
       }
