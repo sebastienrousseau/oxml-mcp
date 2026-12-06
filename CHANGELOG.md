@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - The ClusterFuzzLite base image moves to its current digest.
+- `rmcp` moves from 3.12.0 to 3.12.1 in both lockfiles.
 
 ## [0.0.20] - 2026-12-05
 
