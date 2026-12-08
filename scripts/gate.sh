@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 #
 # Everything CI runs, locally, in the order that fails fastest.
 #
@@ -97,6 +99,8 @@ step "MSRV $MSRV" cargo "+$MSRV" check --all-features
 # The same ratchet as CI's `complexity` job: no new function over the
 # ceilings, no baselined one worse.
 step "complexity ratchet" python3 scripts/check-complexity.py
+# SPDX header in every source file, licence texts in LICENSES/.
+step "SPDX headers"   python3 scripts/check-spdx.py
 # The README template check, as CI's `readme` job.
 step "README template" python3 scripts/check-readme.py
 # passmcp over stdio and streamable HTTP, judged by .passmcp/ and
