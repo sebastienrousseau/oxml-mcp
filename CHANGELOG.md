@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `.github/allowed_signers` trusts the CachyOS workstation's ED25519
   key (`SHA256:6ikFVl77+EMgfPWWJIlHX5RFh3JMONgPABu/dT6nir8`), and every
   entry names the GitHub noreply address. Earlier tags still verify.
+- `serde_json` moves from 1.0.154 to 1.0.157 in both lockfiles, and
+  `Cargo.toml` requires 1.0.157, so no version affected by
+  RUSTSEC-2026-0649, RUSTSEC-2026-0650 or RUSTSEC-2026-0659 resolves.
 
 ## [0.0.20] - 2026-12-05
 
