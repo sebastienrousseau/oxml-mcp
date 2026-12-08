@@ -29,7 +29,7 @@ MSRV="${OXML_MCP_MSRV:-1.89.0}"
 # it.
 export RUSTFLAGS="${RUSTFLAGS:--D warnings}"
 FAILED=()
-LOG="$(mktemp -t oxml-mcp-gate)"
+LOG="$(mktemp "${TMPDIR:-/tmp}/oxml-mcp-gate.XXXXXX")"
 trap 'rm -f "$LOG"' EXIT
 
 step() {
