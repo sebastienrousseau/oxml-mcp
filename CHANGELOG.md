@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Lockfiles moved off the yanked serde 1.0.229** (and its `serde_core`
+  and `serde_derive`) to 1.0.230, which `cargo deny` required.
 - The ClusterFuzzLite base image moves to its current digest.
 - `rmcp` moves from 3.12.0 to 3.12.1 in both lockfiles.
 - `.github/allowed_signers` trusts the CachyOS workstation's ED25519
