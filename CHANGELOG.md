@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.21] - 2026-12-08
+
 ### Added
 
 - **Repository files for contributors and verifiers:** `AGENTS.md`,
@@ -21,6 +23,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Depends on the published oxml and xmlschema 0.0.21 (`=0.0.21`), the family's
+  release this crate ships with. oxml 0.0.21 fixes GHSA-ccjf-58vf-f66c
+  (CVE pending): denial of service through `<!ATTLIST>` defaults,
+  quadratic entity expansion and deep serialisation.
 - **Lockfiles moved off the yanked serde 1.0.229** (and its `serde_core`
   and `serde_derive`) to 1.0.230, which `cargo deny` required.
 - The ClusterFuzzLite base image moves to its current digest.
