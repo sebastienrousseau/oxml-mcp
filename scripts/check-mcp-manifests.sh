@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
+# SPDX-License-Identifier: Apache-2.0 OR MIT
 # The directory manifests must name the version Cargo.toml ships.
 #
 # glama.json is what Glama shows and server.json is what the MCP registry

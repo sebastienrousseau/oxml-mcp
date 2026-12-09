@@ -1,6 +1,6 @@
 [package]
 name = "oxml-mcp"
-version = "0.0.20"
+version = "0.0.21"
 edition = "2024"
 rust-version = "1.89.0"
 license = "Apache-2.0 OR MIT"
@@ -49,8 +49,8 @@ name = "oxml-mcp"
 path = "src/main.rs"
 
 [dependencies]
-oxml = "=0.0.20"
-xmlschema = "=0.0.20"
+oxml = "=0.0.21"
+xmlschema = "=0.0.21"
 # The official MCP SDK: protocol revisions 2024-11-05 through
 # 2026-07-28, stdio and streamable HTTP. The legacy HTTP+SSE bridge in
 # src/transport/sse.rs is the only protocol code left in this crate.
