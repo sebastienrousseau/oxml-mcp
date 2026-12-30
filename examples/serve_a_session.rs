@@ -9,7 +9,7 @@
 //! cargo run --example serve_a_session
 //! ```
 //!
-//! The four operations are plain functions, so a program can call
+//! The five operations are plain functions, so a program can call
 //! them directly. The server that wraps them speaks MCP over anything
 //! that reads and writes bytes, so a session can be held through an
 //! in-memory pipe -- which is what makes it testable, and what this

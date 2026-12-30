@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **The command line documents itself.** `oxml-mcp --completions bash|zsh|fish`
+  writes a completion script and `oxml-mcp --manpage` a manual page. Both
+  come from the one definition the help text is written from.
+- **Releases carry programs.** Static Linux binaries (x86-64 and ARM64),
+  macOS and Windows binaries, Debian packages, and recipes for Homebrew,
+  Arch, Nix and RPM, all under the release's checksums and provenance.
+- `make install` and `make uninstall`, honouring `PREFIX` and `DESTDIR`.
+- The container image carries an SBOM and signed provenance.
+- CI checks that two builds give the same bytes, that no API break goes
+  unannounced, that the README's install and Quick Start run, that links
+  resolve, and that the development container builds and opens in under a
+  minute. `scripts/gate.sh` runs all but the container.
+- `scripts/dependency-gate.py`: the set of third-party crates, actions,
+  images and tools can only shrink.
+
+### Changed
+
+- **The documentation moved from `doc/` to `docs/`.** A link to a file
+  under `doc/` on GitHub needs the new path.
+- Updated `rmcp` 3.17.0, `tokio` 1.55.0 and `uuid` 1.30.0, which leave
+  the lockfile six packages smaller; `taiki-e/install-action` 2.91.10
+  and `github/codeql-action` 4.39.7.
+- The README's images are served from cloudcdn.pro.
+- `docs/BENCHMARKS.md` and the README give what the benchmark measures
+  today. The old figures described a JSON-RPC layer `rmcp` has replaced.
+- `mcp-publisher` is pinned to v1.8.59 and checked against its SHA-256
+  before it runs.
+
 ## [0.0.22] - 2026-12-09
 
 ### Changed
@@ -327,7 +357,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `--version` and `--help` exist. The transport layer is
   `src/transport.rs`, one file shared verbatim with the other Rust
   servers of the suite. See
-  [ADR 0001](doc/adr/0001-three-transports-one-command-line.md).
+  [ADR 0001](docs/adr/0001-three-transports-one-command-line.md).
 
 - **Both current MCP revisions.** `2025-11-25` (`initialize`,
   `Mcp-Session-Id`) and `2026-07-28` (stateless, `server/discover`,

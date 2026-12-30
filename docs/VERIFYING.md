@@ -47,3 +47,18 @@ a CycloneDX SBOM, `oxml-mcp-0.0.20.cdx.json`.
 
 These three steps were run against v0.0.20 when this guide was written,
 and all three passed.
+
+## The binaries
+
+From 0.0.23 a release also carries `oxml-mcp` for Linux (static, x86-64 and
+ARM64), macOS and Windows, a Debian package for each Linux target, and
+an archive of package recipes. They are in the same checksum file and
+under the same attestation, so steps 2 and 3 check them too:
+
+```console
+gh attestation verify oxml-mcp-0.0.23-x86_64-unknown-linux-musl.tar.gz \
+  --bundle oxml-mcp-0.0.23.sigstore.json --repo sebastienrousseau/oxml-mcp
+```
+
+This last command could not be run when it was written: no release with
+binaries existed yet.

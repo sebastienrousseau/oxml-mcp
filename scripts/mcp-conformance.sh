@@ -25,7 +25,7 @@ PASSMCP="${PASSMCP:-passmcp}"
 REPORT_DIR="${REPORT_DIR:-$PWD/target/passmcp}"
 
 command -v "$PASSMCP" >/dev/null || {
-  echo "passmcp not found; install v0.0.10 (see doc/adr/0002-passmcp-conformance-gate.md)" >&2
+  echo "passmcp not found; install v0.0.10 (see docs/adr/0002-passmcp-conformance-gate.md)" >&2
   exit 1
 }
 [[ -x "$OXML_MCP" ]] || cargo build --release --locked

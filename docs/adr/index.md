@@ -10,3 +10,4 @@ supersedes the old one.
 - [0002. Gate every change on passmcp at MCP 2026-07-28](0002-passmcp-conformance-gate.md)
 - [0003. Lint Markdown with markdownlint-cli2](0003-markdownlint-cli2.md)
 - [0004. Publish the OpenSSF Scorecard score](0004-publish-scorecard.md)
+- [0005. Meet the L3 tier with what the repository already has](0005-l3-with-what-we-have.md)

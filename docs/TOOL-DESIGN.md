@@ -2,19 +2,19 @@
 
 # Tool design
 
-## Four tools, not fourteen
+## Five tools, not fourteen
 
 Every tool's name, description and JSON schema sits in the model's
 context on **every** request, whether or not it is used. A server with
 twenty narrow tools spends more context describing itself than a small
 document would occupy.
 
-Four broad tools cover the ground because XPath is already a query
+Five broad tools cover the ground because XPath is already a query
 language. `xml_query` with `count(//record[@status="failed"])` does not
 need a `count_failed_records` tool, and inventing one would be
 describing XPath badly in English.
 
-The test for adding a fifth: could a model achieve it with an
+The test for adding a sixth: could a model achieve it with an
 expression it can write? If yes, it is not a tool.
 
 ## `xml_inspect` exists so queries are not guesses
@@ -68,7 +68,7 @@ the argument that a program whose whole input is untrusted JSON should
 carry no dependency tree. Three protocol revisions and three
 transports changed the arithmetic: a hand-written layer kept honest
 against all of them is a protocol project, and the value of this crate
-is the four tools. The layer is now `rmcp`, the official SDK. See
+is the five tools. The layer is now `rmcp`, the official SDK. See
 [ADR 0001](adr/0001-three-transports-one-command-line.md).
 
 The hand-written layer did produce one bug worth recording: escaped

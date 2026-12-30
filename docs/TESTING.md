@@ -8,7 +8,7 @@
 cargo test
 ```
 
-77 tests, covering each tool and its structured result, the
+87 tests, covering each tool and its structured result, the
 command line, and every transport: a session held with the SDK's own
 client through an in-memory pipe, the binary driven over stdio, and
 the binary driven over both HTTP transports by a small hand-written
@@ -119,4 +119,4 @@ was a conclusion drawn from a single attempt.
 The parser, XPath and the conformance suite belong to `oxml` and are
 tested there (this crate fuzzes its own surface — see above) — 2,557 of 2,557 decided W3C conformance tests, zero
 panics, fuzzing, Miri and property tests. See
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/TESTING.md>.
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/TESTING.md>.

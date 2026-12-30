@@ -256,5 +256,5 @@ fn a_bad_argument_is_a_usage_error() {
     assert_eq!(out.status.code(), Some(2));
     let text = String::from_utf8_lossy(&out.stderr);
     assert!(text.contains("telepathy"), "{text}");
-    assert!(text.contains("Usage:"), "{text}");
+    assert!(text.contains("USAGE:"), "{text}");
 }
