@@ -114,33 +114,6 @@ pub enum Command {
     Version,
 }
 
-/// The usage text, for `--help` and for a usage error.
-#[must_use]
-pub fn usage(name: &str) -> String {
-    format!(
-        "Usage: {name} [--transport <stdio|streamable-http|sse>] \
-         [--host <address>] [--port <number>] [--max-sessions <n>]\n\
-         \n\
-         Options:\n\
-         \x20 --transport <name>  stdio (default), streamable-http, or sse\n\
-         \x20 --host <address>    interface for the HTTP transports \
-         (default {DEFAULT_HOST})\n\
-         \x20 --port <number>     port for the HTTP transports \
-         (default {DEFAULT_PORT})\n\
-         \x20 --max-sessions <n>  sessions an HTTP transport holds at once \
-         (default {DEFAULT_MAX_SESSIONS})\n\
-         \x20 --version           print the version and exit\n\
-         \x20 --help              print this text and exit\n\
-         \n\
-         streamable-http serves {STREAMABLE_HTTP_PATH} (MCP 2025-11-25 and \
-         2026-07-28).\n\
-         sse serves {SSE_PATH} and {MESSAGE_PATH} (MCP 2024-11-05).\n\
-         Neither transport authenticates: keep them on the loopback \
-         interface or\n\
-         behind a gateway you trust."
-    )
-}
-
 /// Read the command line.
 ///
 /// `args` excludes the program name. Both `--flag value` and
@@ -225,9 +198,15 @@ fn parse_port(text: &str) -> Result<u16, String> {
 /// Serve `factory`'s handler as `name` according to the command line.
 ///
 /// This is the whole of `main`: parse, serve, and turn the outcome
-/// into an exit status. A usage error prints the usage text and exits
+/// into an exit status. A usage error prints `usage` and exits
 /// with 2; a transport failure prints the reason and exits with 1.
-pub fn run<H, F, I>(name: &str, version: &str, args: I, factory: F) -> ExitCode
+pub fn run<H, F, I>(
+    name: &str,
+    version: &str,
+    usage: &str,
+    args: I,
+    factory: F,
+) -> ExitCode
 where
     H: ServerHandler,
     F: Fn() -> H + Send + Sync + 'static,
@@ -237,7 +216,7 @@ where
     let options = match parse(args) {
         Ok(Command::Serve(options)) => options,
         Ok(Command::Help) => {
-            println!("{}", usage(name));
+            print!("{usage}");
             return ExitCode::SUCCESS;
         }
         Ok(Command::Version) => {
@@ -245,7 +224,7 @@ where
             return ExitCode::SUCCESS;
         }
         Err(message) => {
-            eprintln!("{name}: {message}\n\n{}", usage(name));
+            eprint!("{name}: {message}\n\n{usage}");
             return ExitCode::from(2);
         }
     };

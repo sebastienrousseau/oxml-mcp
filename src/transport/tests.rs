@@ -105,22 +105,3 @@ fn flags_split_on_the_first_equals_and_unknown_ones_stop_parsing() {
         Command::Serve(Options { ref host, .. }) if host == "--help"
     )));
 }
-
-#[test]
-fn the_usage_text_names_every_flag_and_path() {
-    let text = usage("any-mcp");
-    for needle in [
-        "any-mcp",
-        "--transport",
-        "--host",
-        "--port",
-        "--max-sessions",
-        "--version",
-        "--help",
-        STREAMABLE_HTTP_PATH,
-        SSE_PATH,
-        MESSAGE_PATH,
-    ] {
-        assert!(text.contains(needle), "usage lacks {needle}:\n{text}");
-    }
-}

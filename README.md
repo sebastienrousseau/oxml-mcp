@@ -1,5 +1,9 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
+<p align="center">
+  <img src="https://cloudcdn.pro/oxml/v1/logos/oxml.svg" alt="oxml-mcp logo" width="128" />
+</p>
+
 <h1 align="center">oxml-mcp</h1>
 
 <p align="center">
@@ -20,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/oxml-mcp/main/.github/demo.gif" alt="oxml-mcp answering MCP requests in a terminal" width="100%" />
+  <img src="https://cloudcdn.pro/oxml-mcp/v1/images/demo-0.0.22.gif" alt="oxml-mcp answering MCP requests in a terminal" width="100%" />
 </p>
 
 ---
@@ -41,7 +45,7 @@
 
 - [Capabilities at a glance](#capabilities-at-a-glance): the current surface by theme
 - [Ecosystem comparison](#ecosystem-comparison): other ways of putting XML in front of a model
-- [Benchmarks](#benchmarks): latency per request, measured in pairs
+- [Benchmarks](#benchmarks): latency per call, measured in pairs
 - [Features](#features): the five tools, the protocol, errors, design, questions
 - [Configuration](#configuration): clients, transports, MCP conformance
 - [Examples](#examples): a full session, and every error path
@@ -75,6 +79,15 @@ points at it):
 docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.22
 ```
 
+Each release also carries static Linux binaries, macOS and Windows
+binaries and Debian packages, from 0.0.23 on; see
+[`pkg/`](https://github.com/sebastienrousseau/oxml-mcp/tree/main/pkg). From a checkout,
+`make install PREFIX=/usr/local` installs the program with its manual
+page and shell completions.
+
+[Repology](https://repology.org/project/rust:oxml-mcp/versions) tracks which
+distributions ship oxml-mcp.
+
 ---
 
 ## Requirements
@@ -85,6 +98,16 @@ docker run --rm -i ghcr.io/sebastienrousseau/oxml-mcp:0.0.22
 - **Linux, macOS or Windows.** CI runs the test suite on all three.
 - **No network.** The tools never open a file or a socket; the only
   listener is the HTTP transport you start with `--transport`.
+
+Which Rust version does what:
+
+| Toolchain | Version | Used for |
+| :--- | :--- | :--- |
+| Minimum | 1.89.0 (`rust-version` in `Cargo.toml`) | The oldest that builds this crate; the MSRV job in CI builds on exactly it |
+| Development | 1.98.0 (`rust-toolchain.toml`) | Every other check, in CI and in `scripts/gate.sh` |
+| Nightly | 2026-10-13 | Fuzzing and branch coverage only; never needed to build |
+
+Raising the minimum is a breaking change and is listed in the CHANGELOG.
 
 ---
 
@@ -102,7 +125,7 @@ printf '%s\n' \
 ```
 
 ```json
-{"jsonrpc":"2.0","id":2,"result":{"resultType":"complete","content":[{"type":"text","text":"Dune"}],"structuredContent":{"count":1,"values":["Dune"]},"isError":false}}
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"Dune"}],"structuredContent":{"count":1,"values":["Dune"]},"isError":false}}
 ```
 
 A client supplies XML directly as a tool argument and puts only the
@@ -175,10 +198,10 @@ only ever answers.
 cargo bench --bench protocol
 ```
 
-Latency per request, since an MCP client sends one and waits. The
-JSON-RPC layer adds roughly 10–25% over the bare parse on a 200 KB
-payload and is a few microseconds on a small one. See
-[`doc/BENCHMARKS.md`](doc/BENCHMARKS.md), which also explains why that
+Latency per call, since an MCP client sends one request and waits. A
+call to `xml_check` costs what the parse inside it costs: on a 185 KB
+document the difference was between -2% and +3%, which is noise. See
+[`docs/BENCHMARKS.md`](docs/BENCHMARKS.md), which also explains why that
 comparison has to be measured in pairs.
 
 ---
@@ -490,8 +513,9 @@ otherwise, and they do not authenticate. Put the server behind a
 gateway you trust before binding a routable address. They refuse a
 foreign `Host` or a non-local `Origin` with `403`, and `--max-sessions`
 (64 by default) caps how many sessions they hold at once; see
-[doc/PROTOCOL.md](doc/PROTOCOL.md). `--version` and `--help` do what
-they say.
+[docs/PROTOCOL.md](docs/PROTOCOL.md). `--version` and `--help` do what
+they say, `--completions bash|zsh|fish` prints a shell completion script
+and `--manpage` the manual page.
 
 ### MCP conformance
 
@@ -513,7 +537,7 @@ passing. The script then requires each report's
 would also accept a correct `2025-11-25` server. CI's
 `mcp-conformance` job runs the same script and keeps the reports as an
 artifact. Why passmcp, and how it is pinned:
-[ADR 0002](doc/adr/0002-passmcp-conformance-gate.md).
+[ADR 0002](docs/adr/0002-passmcp-conformance-gate.md).
 
 ---
 
@@ -600,7 +624,7 @@ loopback by default, and do not authenticate: see
 The threat model is that both the document and the JSON around it are
 hostile: the document because a model was asked to look at something
 from the internet, and the JSON because it is the program's entire
-input. See [`doc/SECURITY-MODEL.md`](doc/SECURITY-MODEL.md).
+input. See [`docs/SECURITY-MODEL.md`](docs/SECURITY-MODEL.md).
 
 Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
@@ -611,16 +635,19 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 - [API documentation](https://docs.rs/oxml-mcp)
 - [User guide](https://oxmllib.com/mcp/): the MCP server chapter of
   the oxml family manual at oxmllib.com
-- [BENCHMARKS.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/BENCHMARKS.md)
-- [PROTOCOL.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/PROTOCOL.md)
-- [Architecture decision records](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/adr/index.md)
-- [TOOL-DESIGN.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/TOOL-DESIGN.md)
-- [SECURITY-MODEL.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/SECURITY-MODEL.md)
-- [TESTING.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/TESTING.md)
-- [ROADMAP.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/doc/ROADMAP.md)
+- [BENCHMARKS.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/BENCHMARKS.md)
+- [PROTOCOL.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/PROTOCOL.md)
+- [Architecture decision records](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/adr/index.md)
+- [TOOL-DESIGN.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/TOOL-DESIGN.md)
+- [SECURITY-MODEL.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/SECURITY-MODEL.md)
+- [TESTING.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/TESTING.md)
+- [ROADMAP.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/ROADMAP.md)
 - [CHANGELOG.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/CHANGELOG.md)
 - [CONTRIBUTING.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/CONTRIBUTING.md)
 - [SECURITY.md](https://github.com/sebastienrousseau/oxml-mcp/blob/main/SECURITY.md)
+- [Dependencies](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/DEPENDENCIES.md): what each one is for
+- [Migration](https://github.com/sebastienrousseau/oxml-mcp/blob/main/docs/MIGRATION.md)
+- [Implementation plan](https://github.com/sebastienrousseau/oxml/blob/main/docs/IMPLEMENTATION-PLAN.md): one plan for the oxml family
 
 ---
 

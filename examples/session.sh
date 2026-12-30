@@ -21,9 +21,11 @@ call_raw "server/discover lists the revisions the server speaks" \
   '{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}' \
   -- '"2026-07-28"'
 
-call "tools/list advertises all four tools" \
-  '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
-  '"xml_inspect"'
+for tool in xml_check xml_format xml_inspect xml_query xml_validate; do
+  call "tools/list advertises $tool" \
+    '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \
+    "\"name\":\"$tool\""
+done
 
 call "every tool declares an outputSchema" \
   '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' \

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use oxml-mcp in research, please cite it as below."
+title: "oxml-mcp: a Model Context Protocol server for XML"
+type: software
+authors:
+  - family-names: Rousseau
+    given-names: Sebastien
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: "https://github.com/sebastienrousseau/oxml-mcp"
+url: "https://oxmllib.com"
+license: "MIT OR Apache-2.0"

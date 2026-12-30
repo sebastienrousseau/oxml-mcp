@@ -53,7 +53,7 @@ line that is neither is refused and the session ends.
 |---|---|
 | `initialize` | Capabilities, negotiated revision, server name and version, instructions |
 | `server/discover` | The same, for the stateless revision |
-| `tools/list` | The four tools with input schema, output schema and annotations |
+| `tools/list` | The five tools with input schema, output schema and annotations |
 | `tools/call` | A tool result: text, and the same answer as `structuredContent` |
 | `ping` | An empty result |
 
@@ -91,7 +91,7 @@ A tool the server does not have is *not* in this category, although
 the SDK's default would put it there as `-32602`. The stateless HTTP
 revision carries `-32602` as an HTTP 400, which a client reports as a
 transport fault; the model that misspelt the name never sees why. It
-is reported instead as an `isError` result naming the four tools that
+is reported instead as an `isError` result naming the five tools that
 exist.
 
 ## Bytes that are not JSON

@@ -11,15 +11,31 @@
 
 #![forbid(unsafe_code)]
 
+mod command_line;
+mod spec;
 mod transport;
 
 use std::process::ExitCode;
 
+use spec::SPEC;
+
 fn main() -> ExitCode {
-    transport::run(
-        "oxml-mcp",
-        env!("CARGO_PKG_VERSION"),
-        std::env::args().skip(1),
-        oxml_mcp::XmlServer::new,
-    )
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match SPEC.document(&args) {
+        Some(Ok(text)) => {
+            print!("{text}");
+            ExitCode::SUCCESS
+        }
+        Some(Err(error)) => {
+            eprintln!("oxml-mcp: {error}");
+            ExitCode::from(2)
+        }
+        None => transport::run(
+            SPEC.name,
+            SPEC.version,
+            &SPEC.help(),
+            args,
+            oxml_mcp::XmlServer::new,
+        ),
+    }
 }

@@ -494,7 +494,7 @@ fn reply<T: Serialize + fmt::Display>(
     }
 }
 
-/// The MCP server: the four tools over [`rmcp`].
+/// The MCP server: the five tools over [`rmcp`].
 ///
 /// Cheap to create and to clone; the HTTP transports create one per
 /// session. It holds no document between calls.
@@ -515,7 +515,7 @@ impl Default for XmlServer {
     reason = "the SDK's tool router calls tools as methods"
 )]
 impl XmlServer {
-    /// A server with all four tools registered.
+    /// A server with all five tools registered.
     #[must_use]
     pub fn new() -> Self {
         Self {

@@ -23,7 +23,7 @@ entire input and it arrives from a process this one does not control
   process, and no caller can catch that.
 
 Full reasoning:
-<https://github.com/sebastienrousseau/oxml/blob/main/doc/SECURITY-MODEL.md>
+<https://github.com/sebastienrousseau/oxml/blob/main/docs/SECURITY-MODEL.md>
 
 ## The JSON
 
